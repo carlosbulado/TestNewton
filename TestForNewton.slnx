@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TestNewton.Api.Tests/TestNewton.Api.Tests.csproj" />
+  <Project Path="TestNewton.Api/TestNewton.Api.csproj" />
+</Solution>

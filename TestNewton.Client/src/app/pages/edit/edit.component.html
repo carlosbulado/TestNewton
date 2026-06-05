@@ -1,0 +1,97 @@
+<section class="container py-4 py-lg-5">
+  <div class="editor-shell">
+    <div class="editor-intro">
+      <p class="eyebrow">Game</p>
+      <h1>{{ pageTitle() }}</h1>
+      <p>{{ pageSubtitle() }}</p>
+      <a routerLink="/" class="back-link">Return to browser</a>
+    </div>
+
+    <div class="editor-card">
+      @if (isLoading()) {
+        <div class="state-card">Loading game details...</div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+          <div class="form-grid">
+            <label class="field field--wide">
+              <span>Title</span>
+              <input type="text" class="form-control" formControlName="title" placeholder="Game's Name" />
+              @if (fieldError('title')) {
+                <small class="error">{{ fieldError('title') }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Studio</span>
+              <input type="text" class="form-control" formControlName="studio" placeholder="Game's Developer" />
+              @if (fieldError('studio')) {
+                <small class="error">{{ fieldError('studio') }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Genre</span>
+              <input type="text" class="form-control" formControlName="genre" placeholder="Action RPG" />
+              @if (fieldError('genre')) {
+                <small class="error">{{ fieldError('genre') }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Platform</span>
+              <input type="text" class="form-control" formControlName="platform" placeholder="Console" />
+              @if (fieldError('platform')) {
+                <small class="error">{{ fieldError('platform') }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Release Date</span>
+              <input type="date" class="form-control" formControlName="releaseDate" />
+              @if (fieldError('releaseDate')) {
+                <small class="error">{{ fieldError('releaseDate') }}</small>
+              }
+            </label>
+
+            <label class="field">
+              <span>Price (CAD)</span>
+              <input type="number" class="form-control" formControlName="price" min="0" step="0.01" />
+              @if (fieldError('price')) {
+                <small class="error">{{ fieldError('price') }}</small>
+              }
+            </label>
+
+            <label class="field field--toggle">
+              <span>Play Mode</span>
+              <div class="toggle-card">
+                <input class="form-check-input" type="checkbox" formControlName="isMultiplayer" id="multiplayer-toggle" />
+                <label class="form-check-label" for="multiplayer-toggle">
+                  Supports multiplayer
+                </label>
+              </div>
+            </label>
+
+            <label class="field field--wide">
+              <span>Description</span>
+              <textarea
+                rows="6"
+                class="form-control"
+                formControlName="description"
+                placeholder="Summarize the game experience, audience, and why it matters in the catalogue."></textarea>
+              @if (fieldError('description')) {
+                <small class="error">{{ fieldError('description') }}</small>
+              }
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" [disabled]="isSaving()">
+              {{ isSaving() ? 'Saving...' : 'Save Entry' }}
+            </button>
+            <a class="btn btn-outline-secondary" routerLink="/">Cancel</a>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>

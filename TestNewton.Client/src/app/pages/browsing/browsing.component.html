@@ -1,0 +1,84 @@
+<section class="page-hero">
+  <div class="container py-4 py-lg-5">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Browse Games</p>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-stat">
+          <span>Filtered Entries</span>
+          <strong>{{ filteredCount() }}</strong>
+        </div>
+        <div class="hero-stat">
+          <span>Total Entries</span>
+          <strong>{{ totalCount() }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container pb-5">
+  <form class="filter-card" (ngSubmit)="applyFilters()">
+    <div class="filter-grid">
+      <label class="field">
+        <span>Search</span>
+        <input
+          type="text"
+          class="form-control"
+          [ngModel]="search()"
+          (ngModelChange)="search.set($event)"
+          name="search"
+          placeholder="Title, studio, or genre" />
+      </label>
+
+      <label class="field">
+        <span>Sort By</span>
+        <select
+          class="form-select"
+          [ngModel]="sortBy()"
+          (ngModelChange)="sortBy.set($event)"
+          name="sortBy">
+          <option value="title">Title</option>
+          <option value="releaseDate">Newest release</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Apply</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">Reset</button>
+        <a class="btn btn-dark" href="/edit">Add Game</a>
+      </div>
+    </div>
+  </form>
+
+  @if (isLoading()) {
+    <div>Loading catalogue...</div>
+  } @else if (!games().length) {
+    <div>No games match the current filters.</div>
+  } @else {
+    <div>
+      @for (game of games(); track game.id) {
+        <article>
+          <div>
+            <div>
+              <h2>Title: {{ game.title }}</h2>
+              <p>Platform: {{ game.platform }}</p>
+              <p>Studio: {{ game.studio }}</p>
+              <p>Genre: {{ game.genre }}</p>
+              <p>Release Date: {{ game.releaseDate | date: 'MMM d, y' }}</p>
+              <p>Price: {{ game.price | currency }}</p>
+              <span>
+                {{ game.isMultiplayer ? 'Multiplayer' : 'Single Player' }}
+              </span>
+              <p><a class="btn btn-outline-dark btn-sm" [href]="'/edit/' + game.id">Edit Entry</a></p>
+              <p><a class="btn btn-outline-danger btn-sm" (click)="delete(game.id)">Delete Entry</a></p>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>
